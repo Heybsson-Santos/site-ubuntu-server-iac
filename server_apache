@@ -1,0 +1,21 @@
+#!/bin/bash
+
+apt update
+
+apt upgrade
+
+apt install apache2 -y
+
+apt install unzip -y
+
+cd /tmp
+
+wget -O linux-site-dio-main.zip https://github.com/denilsonbonatti/linux-site-dio/archive/refs/heads/main.zip
+
+unzip -o linux-site-dio-main.zip
+
+rm -r -f /var/www/html/*
+
+cp -r /tmp/linux-site-dio-main/* /var/www/html/
+
+systemctl restart apache2
